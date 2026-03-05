@@ -1,63 +1,93 @@
 package sn.sarrbaba.L2gl.app.model;
 
-public class Etudiant {
+import java.util.Objects;
+
+/**
+ * QUESTION 1: Etudiant hérite de Personne
+ * QUESTION 5: Commentaire identité - identité = matricule uniquement
+ */
+public final class Etudiant extends Personne implements Affichable, Identifiable {
+    private final String matricule;  // Identité métier
     
-    private String matricule;
-    private String nom;
-    
-  
-    private static int compteur = 0;
-    
-    
-    public Etudiant(String matricule, String nom) {
-       
-        if (matricule == null || matricule.trim().isEmpty()) {
-            throw new IllegalArgumentException("Le matricule ne peut pas etre null ou vide");
-        }
-        if (nom == null || nom.trim().isEmpty()) {
-            throw new IllegalArgumentException("Le nom ne peut pas etre null ou vide");
-        }
-        this.matricule = matricule;
-        this.nom = nom;
+    /**
+     * Constructeur avec validation
+     */
+    public Etudiant(String matricule, String nom, String email) {
+        super(nom, email);  // Appelle le constructeur de Personne
         
-     
-        compteur++;
+        // Validation matricule (format YYYY-NNN ou au moins non vide)
+        if (matricule == null || matricule.trim().isEmpty()) {
+            throw new IllegalArgumentException("Le matricule ne peut pas être vide");
+        }
+        // Option: validation format YYYY-NNN
+        if (!matricule.matches("\\d{4}-\\d{3}")) {
+            throw new IllegalArgumentException("Format matricule: YYYY-NNN (ex: 2026-001)");
+        }
+        
+        this.matricule = matricule;
     }
-    
-   
-    public Etudiant(String matricule) {
-        this(matricule, "Inconnu");
-    }
-    
     
     public String getMatricule() {
         return matricule;
     }
     
-    public String getNom() {
-        return nom;
-    }
-  
-    public void setNom(String nom) {
-        if (nom == null || nom.trim().isEmpty()) {
-            throw new IllegalArgumentException("Le nom ne peut pas etre null ou vide");
-        }
-        this.nom = nom;
+    /**
+     * QUESTION 1: Implémentation de la méthode abstraite role()
+     */
+    @Override
+    public String role() {
+        return "Étudiant";
     }
     
-    
-    public static int getCompteur() {
-        return compteur;
+    /**
+     * QUESTION 2: Redéfinition de identite() pour inclure le matricule
+     */
+    @Override
+    public String identite() {
+        return super.identite() + " - Matricule: " + matricule;
     }
     
-    
-    public void afficher() {
-        System.out.println(matricule + " - " + nom);
+    /**
+     * QUESTION 2: Surcharge volontairement piégeuse (même nom, paramètre en plus)
+     */
+    public String identite(String prefixe) {
+        return prefixe + " - " + identite();
     }
     
-   
+    /**
+     * QUESTION 3: Implémentation de l'interface Affichable
+     */
+    @Override
+    public String afficher() {
+        return "Étudiant: " + matricule + " - " + getNom();
+    }
+    
+    /**
+     * QUESTION 10: Implémentation de l'interface Identifiable
+     */
+    @Override
+    public String identifiant() {
+        return matricule;
+    }
+    
+    /**
+     * QUESTION 6: equals et hashCode basés uniquement sur matricule
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Etudiant etudiant = (Etudiant) obj;
+        return Objects.equals(matricule, etudiant.matricule);
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(matricule);
+    }
+    
     @Override
     public String toString() {
-        return "Etudiant{matricule=" + matricule + ", nom=" + nom + "}";
+        return "Etudiant{matricule=" + matricule + ", nom=" + getNom() + "}";
     }
 }

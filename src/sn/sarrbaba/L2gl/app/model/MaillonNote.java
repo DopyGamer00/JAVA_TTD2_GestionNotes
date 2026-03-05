@@ -1,5 +1,5 @@
 package sn.sarrbaba.L2gl.app.model;
-
+import sn.sarrbaba.L2gl.app.model.Note; 
 public class MaillonNote {
     private Note note;
     private MaillonNote suivant;
