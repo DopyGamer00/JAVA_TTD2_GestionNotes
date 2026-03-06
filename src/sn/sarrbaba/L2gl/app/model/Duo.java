@@ -35,7 +35,7 @@ public final class Duo<A, B> {
     }
     
     /**
-     * equals basé sur les deux éléments
+     * equals base sur les deux elements
      */
     @Override
     public boolean equals(Object obj) {

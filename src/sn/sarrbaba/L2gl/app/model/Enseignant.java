@@ -3,7 +3,7 @@ package sn.sarrbaba.L2gl.app.model;
 import java.util.Objects;
 
 /**
- * QUESTION 1: Enseignant hérite de Personne
+ * QUESTION 1: Enseignant herite de Personne
  */
 public class Enseignant extends Personne implements Affichable {
     private final String numeroSomme;
@@ -26,8 +26,8 @@ public class Enseignant extends Personne implements Affichable {
     }
     
     /**
-     * QUESTION 1: Implémentation de la méthode abstraite role()
-     * Utilisation de getClass().getName() comme demandé
+     * QUESTION 1: implentation de la methode abstraite role()
+     * Utilisation de getClass().getName()
      */
     @Override
     public String role() {
@@ -35,7 +35,7 @@ public class Enseignant extends Personne implements Affichable {
     }
     
     /**
-     * QUESTION 3: Implémentation de l'interface Affichable
+     * QUESTION 3: Implementation de l'interface Affichable
      */
     @Override
     public String afficher() {
@@ -43,7 +43,7 @@ public class Enseignant extends Personne implements Affichable {
     }
     
     /**
-     * Redéfinition de identite() pour Enseignant
+     * Redefinition de identite() pour Enseignant
      */
     @Override
     public String identite() {

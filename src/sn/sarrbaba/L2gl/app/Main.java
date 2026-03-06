@@ -7,14 +7,14 @@ public class Main {
     public static void main(String[] args) {
         // TEST SIMPLE POUR VOIR SI ÇA MARCHE
         System.out.println("========================================");
-        System.out.println("🚀 LE PROGRAMME COMMENCE !");
+        System.out.println(" LE PROGRAMME COMMENCE !");
         System.out.println("========================================\n");
         
         try {
             // ====================================================
             // TEST 0: Vérification de base
             // ====================================================
-            System.out.println("✅ ÉTAPE 0: Création des objets...");
+            System.out.println(" ÉTAPE 0: Création des objets...");
             
             Etudiant e1 = new Etudiant("2026-001", "Sarr Baba", "sarr@univ.edu");
             System.out.println("   Étudiant e1 créé: " + e1.getNom());
@@ -26,10 +26,10 @@ public class Main {
             Matiere m2 = new Matiere("MATH", "Mathématiques", 3.5);
             System.out.println("   Matières créées: " + m1.getCode() + ", " + m2.getCode());
             
-            System.out.println("\n✅ TOUS LES OBJETS CRÉÉS AVEC SUCCÈS !\n");
+            System.out.println("\n TOUS LES OBJETS CRÉÉS AVEC SUCCÈS !\n");
             
             // ====================================================
-            // QUESTION 1: Personne abstraite + héritage
+            // QUESTION 1: Personne abstraite + heritage
             // ====================================================
             System.out.println("=== QUESTION 1: PERSONNE ABSTRAITE ===");
             System.out.println("Étudiant rôle: " + e1.role());
@@ -102,9 +102,7 @@ public class Main {
             Note nB = new Note(eA, m1, 18.5);
             System.out.println("nA.equals(nB): " + nA.equals(nB) + " (même identité, valeur différente)");
             
-            // ====================================================
-            // QUESTION 7: TableauxUtils
-            // ====================================================
+
             System.out.println("\n=== QUESTION 7: TABLEAUXUTILS.INDEXOF ===");
             
             Etudiant[] tableauEtudiants = {e1, etu, eC};
@@ -115,7 +113,7 @@ public class Main {
             System.out.println("Index de m1: " + TableauxUtils.indexOf(matieres, m1));
             
             // ====================================================
-            // QUESTION 8: Duo générique
+            // QUESTION 8: Duo ggeenerik
             // ====================================================
             System.out.println("\n=== QUESTION 8: DUO GÉNÉRIQUE ===");
             
@@ -150,7 +148,7 @@ public class Main {
             }
             
             // ====================================================
-            // QUESTION 11: Méthode final carte()
+            // QUESTION 11: Methode final carte()
             // ====================================================
             System.out.println("\n=== QUESTION 11: CARTE() FINAL ===");
             
@@ -160,11 +158,11 @@ public class Main {
             System.out.println(prof1.carte());
             
             System.out.println("\n========================================");
-            System.out.println("🏁 FIN DU PROGRAMME - TOUT EST OK !");
+            System.out.println(" FIN DU PROGRAMME ");
             System.out.println("========================================");
             
         } catch (Exception e) {
-            System.out.println("\n❌ ERREUR: " + e.getMessage());
+            System.out.println("\n ERREUR: " + e.getMessage());
             e.printStackTrace();
         }
     }

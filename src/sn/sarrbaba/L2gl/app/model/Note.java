@@ -1,17 +1,20 @@
 package sn.sarrbaba.L2gl.app.model;
 
-import java.util.Objects;  // ← IMPORTANT !
+import java.util.Objects;  
 
 public class Note {
     private final Etudiant etudiant;
-    private final Matiere matiere;  // ← Module → Matiere
+    //  Module : Matiere
+    private final Matiere matiere;  
     private double valeur;
-    
-    public Note(Etudiant etudiant, Matiere matiere, double valeur) {  // ← Module → Matiere
+
+    //  Module : Matiere
+    public Note(Etudiant etudiant, Matiere matiere, double valeur) {  
         if (etudiant == null) {
             throw new IllegalArgumentException("L'étudiant ne peut pas être null");
         }
-        if (matiere == null) {  // ← Module → Matiere
+        //  Module : Matiere
+        if (matiere == null) {  
             throw new IllegalArgumentException("La matière ne peut pas être null");
         }
         if (valeur < 0 || valeur > 20) {
@@ -19,7 +22,8 @@ public class Note {
         }
         
         this.etudiant = etudiant;
-        this.matiere = matiere;  // ← Module → Matiere
+         //  Module :Matiere
+        this.matiere = matiere; 
         this.valeur = valeur;
     }
     
@@ -27,7 +31,8 @@ public class Note {
         return etudiant;
     }
     
-    public Matiere getMatiere() {  // ← getModule → getMatiere
+     //  getModule :getMatiere
+    public Matiere getMatiere() { 
         return matiere;
     }
     
@@ -55,7 +60,8 @@ public class Note {
     }
     
     public double points() {
-        return valeur * matiere.getCoefficient();  // ← matiere au lieu de module
+        //  matiere au lieu de module
+        return valeur * matiere.getCoefficient();  
     }
     
     @Override
@@ -64,18 +70,21 @@ public class Note {
         if (obj == null || getClass() != obj.getClass()) return false;
         Note note = (Note) obj;
         return Objects.equals(etudiant.getMatricule(), note.etudiant.getMatricule()) &&
-               Objects.equals(matiere.getCode(), note.matiere.getCode());  // ← matiere
+        //  matiere
+               Objects.equals(matiere.getCode(), note.matiere.getCode());  
     }
     
     @Override
     public int hashCode() {
-        return Objects.hash(etudiant.getMatricule(), matiere.getCode());  // ← matiere
+        //  matiere
+        return Objects.hash(etudiant.getMatricule(), matiere.getCode());  
     }
     
     @Override
     public String toString() {
         return "Note{etudiant=" + etudiant.getMatricule() + 
-               ", matiere=" + matiere.getCode() +  // ← matiere
+        //  matiere
+               ", matiere=" + matiere.getCode() +  
                ", valeur=" + valeur + 
                ", points=" + points() + "}";
     }

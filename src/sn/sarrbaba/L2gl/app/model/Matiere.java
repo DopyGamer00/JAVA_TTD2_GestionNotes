@@ -1,6 +1,6 @@
 package sn.sarrbaba.L2gl.app.model;
 
-import java.util.Objects;  // ← AJOUTE CETTE LIGNE !
+import java.util.Objects;  
 
 public class Matiere implements Affichable, Identifiable {
     private final String code;
@@ -9,13 +9,13 @@ public class Matiere implements Affichable, Identifiable {
     
     public Matiere(String code, String libelle, double coefficient) {
         if (code == null || code.trim().isEmpty()) {
-            throw new IllegalArgumentException("Le code ne peut pas être vide");
+            throw new IllegalArgumentException("Le code ne peut pas etre vide");
         }
         if (libelle == null || libelle.trim().isEmpty()) {
-            throw new IllegalArgumentException("Le libellé ne peut pas être vide");
+            throw new IllegalArgumentException("Le libellé ne peut pas etre vide");
         }
         if (coefficient <= 0) {
-            throw new IllegalArgumentException("Le coefficient doit être > 0");
+            throw new IllegalArgumentException("Le coefficient doit etre > 0");
         }
         this.code = code;
         this.libelle = libelle;
@@ -55,6 +55,6 @@ public class Matiere implements Affichable, Identifiable {
     
     @Override
     public String toString() {
-        return "Matière{code=" + code + ", libelle=" + libelle + ", coefficient=" + coefficient + "}";
+        return "Matiere{code=" + code + ", libelle=" + libelle + ", coefficient=" + coefficient + "}";
     }
 }

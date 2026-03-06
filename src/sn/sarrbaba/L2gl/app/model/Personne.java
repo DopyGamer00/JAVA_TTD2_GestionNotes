@@ -1,16 +1,16 @@
 package sn.sarrbaba.L2gl.app.model;
 
 /**
- * QUESTION 1: Personne abstraite + héritage
+ * QUESTION 1: Personne abstraite + heritage
  * Classe abstraite qui sert de base pour Etudiant et Enseignant
  */
 public abstract class Personne {
-    // Attributs private et final (ne peuvent pas changer après construction)
+    // Attributs private et final 
     private final String nom;
     private final String email;
     
     /**
-     * Constructeur avec validations (non null/non vide + email contient @)
+     * Constructeur avec validations 
      */
     public Personne(String nom, String email) {
         // Validation nom
@@ -40,20 +40,20 @@ public abstract class Personne {
     }
     
     /**
-     * Méthode abstraite - chaque sous-classe doit définir son rôle
+     * Méthode abstraite - chaque sous-classe doit definir son role weshhhh
      */
     public abstract String role();
     
     /**
-     * QUESTION 2: Méthode identite() pour la surcharge/redéfinition
+     * QUESTION 2: Methode identite() pour la surcharge/redéfinition weshhh
      */
     public String identite() {
         return nom + " (" + email + ")";
     }
     
     /**
-     * QUESTION 11: Méthode final carte() - ne peut pas être redéfinie
-     * Format officiel imposé à toutes les sous-classes
+     * QUESTION 11: Methode final carte() - op redefinir ici 
+     * Format officiel impose a toutes les sous-classes
      */
     public final String carte() {
         return "ROLE: " + role() + "\n" +
